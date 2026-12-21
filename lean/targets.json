@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human/L4H-20261221-090748-34BB-DecreaseInTheExplicitDeterministicAuctionThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024",
+      "source": {
+        "revision": "0e46580e1c896a81e9e93b6918843862db978bc1",
+        "path": "README.md",
+        "sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
+        "authors": [
+          "Codex research agents"
+        ],
+        "locator": "Theorem",
+        "prior_credit": "D. Thirumulanathan defined the threshold and posed its monotonicity question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For the stated density, the explicit threshold exists at $c=0$ and $c=1/4$. Every value at $c=0$ is greater than $18$, and every value at $c=1/4$ is less than $10$. The density is positive, nondecreasing, continuously differentiable and normalized on $[0,1]$.",
+          "title": "A decrease in the explicit deterministic-auction threshold",
+          "value": "A smooth density yields a strict decrease in the maximum of the three sufficient threshold terms."
+        },
+        "zh": {
+          "statement": "对给定密度，显式阈值在 $c=0$ 和 $c=1/4$ 均存在。$c=0$ 时每个阈值均大于 $18$，$c=1/4$ 时每个阈值均小于 $10$。该密度在 $[0,1]$ 上为正、单调不减、连续可微且积分为一。",
+          "title": "确定性拍卖显式阈值的下降反例",
+          "value": "光滑密度使由三个充分阈值项取最大值所得的阈值严格下降。"
+        }
+      }
+    }
+  }
 }
