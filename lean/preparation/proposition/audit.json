@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both cubic endpoint derivatives vanish. The cutoff is interior and the truncation interval excludes zero but includes one. Both maximizers may occur at endpoints.",
+      "clause": "threshold-decrease",
+      "conclusion": "The maximum includes the reciprocal cutoff probability, the premium plus two and the crossing term, with strict bounds above eighteen and below ten respectively.",
+      "definitions": "The primitive is zero in its transition contribution below the lower knot and linear above the upper knot. Inside, its derivative gives the cubic smooth step with the required scale factor of one twentieth.",
+      "dependencies": "Compactness gives the maxima and the fundamental theorem of calculus identifies the primitive with the cumulative integral after subtracting its value at zero.",
+      "hypotheses": "Unit widths and the uniform second density set its value at zero to one. Both shifts are below the reciprocal of the first density at zero.",
+      "nonvacuity": "The cutoff expression crosses one by monotonicity. The truncated mean is below maximal revenue at one twentieth and above it at one, giving a positive crossing.",
+      "quantifiers": "The density conditions hold on the whole closed unit interval. Witnesses exist at both shifts and all pairs must obey the comparison.",
+      "scope_and_credit": "D. Thirumulanathan posed the question for the explicit sufficient threshold. The authors of the note give a fixed counterexample without claiming a characterization of all optimal mechanisms.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5a82f8b41777dfe84d531c8664b0a2a75b0c8f34323272e3df8a0844d384cd9c",
+  "repository": "lean4human/L4H-20261221-090748-34BB-DecreaseInTheExplicitDeterministicAuctionThreshold",
+  "reviewer_operation": "site-review-TxYjy_XFRxD8y5VqWe1wuzHgvBBmD01p06Xs37fk5mA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The single clause covers every part of the theorem, including normalization, positivity, monotonicity, continuous differentiability and both existence assertions. The final comparison quantifies over every pair of threshold witnesses and uses both strict inequalities.",
+  "source_digest": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
+  "target_id": "proposition"
+}

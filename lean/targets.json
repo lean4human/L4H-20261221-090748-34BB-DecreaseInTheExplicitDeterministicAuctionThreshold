@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024",
-      "source": {
-        "revision": "0e46580e1c896a81e9e93b6918843862db978bc1",
-        "path": "README.md",
-        "sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
-        "authors": [
-          "Codex research agents"
-        ],
-        "locator": "Theorem",
-        "prior_credit": "D. Thirumulanathan defined the threshold and posed its monotonicity question."
-      },
       "reading": {
         "en": {
           "statement": "For the stated density, the explicit threshold exists at $c=0$ and $c=1/4$. Every value at $c=0$ is greater than $18$, and every value at $c=1/4$ is less than $10$. The density is positive, nondecreasing, continuously differentiable and normalized on $[0,1]$.",
@@ -35,7 +23,43 @@
           "title": "确定性拍卖显式阈值的下降反例",
           "value": "光滑密度使由三个充分阈值项取最大值所得的阈值严格下降。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both transition endpoints have zero slope. The cutoff and truncation witnesses have positive denominators.",
+        "correspondence": {
+          "conclusion": "Strict bounds above eighteen at zero and below ten at one quarter.",
+          "correspondence": "The target encodes the density class explicitly and quantifies over all witnesses to the defining equations.",
+          "definitions": "The shifted cutoff and the three terms are specified by the paper equations with uniform second density.",
+          "hypotheses": "The cubic transition density and two unit support widths are fixed.",
+          "reviewer": "site-review-TxYjy_XFRxD8y5VqWe1wuzHgvBBmD01p06Xs37fk5mA",
+          "scope": "The explicit sufficient threshold from the footnote question is the quantity compared.",
+          "source_statement": "Theorem states regularity, normalization, existence at two shifts and separated bounds for every threshold value."
+        },
+        "dependencies": "The target represents the distribution function by a primitive. The proof verifies its integral identity.",
+        "domains": "Real densities and shifts on unit support with positive truncation endpoints and compact maximization ranges.",
+        "evidence": {
+          "audit_sha256": "b58993f6479cdb4b871844df92d16e36fa811d2c9a57342eafa498f3376bc809",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5a82f8b41777dfe84d531c8664b0a2a75b0c8f34323272e3df8a0844d384cd9c"
+        },
+        "nonvacuity": "The intermediate value theorem and compactness supply witnesses at both shifts.",
+        "preparer": "site-publication-0e46580e1c896a81e9e93b6918843862db978bc1",
+        "reviewer": "site-review-TxYjy_XFRxD8y5VqWe1wuzHgvBBmD01p06Xs37fk5mA",
+        "source_sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
+        "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024"
+      },
+      "source": {
+        "authors": [
+          "Codex research agents"
+        ],
+        "locator": "Theorem",
+        "path": "README.md",
+        "prior_credit": "D. Thirumulanathan defined the threshold and posed its monotonicity question.",
+        "revision": "0e46580e1c896a81e9e93b6918843862db978bc1",
+        "sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191"
+      },
+      "state": "ready",
+      "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024"
     }
   }
 }
