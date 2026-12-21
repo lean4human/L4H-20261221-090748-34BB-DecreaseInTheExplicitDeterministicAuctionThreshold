@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For this positive, nondecreasing, continuously differentiable probability density \\(g\\), all defining witnesses exist at \\(c=0\\) and \\(c=1/4\\). Every threshold value at \\(c=0\\) is greater than \\(18\\), and every threshold value at \\(c=1/4\\) is less than \\(10\\).",
+      "id": "threshold-decrease",
+      "lean_fragment": "  (∀ x ∈ Icc (0:ℝ) 1, 0 < auctionDensity x) ∧\n  MonotoneOn auctionDensity (Icc (0:ℝ) 1) ∧\n  ContDiffOn ℝ 1 auctionDensity (Icc (0:ℝ) 1) ∧\n  (∫ x in (0:ℝ)..1, auctionDensity x) = 1 ∧\n  (∃ s, IsExplicitAuctionThreshold 0 s) ∧\n  (∃ s, IsExplicitAuctionThreshold (1/4) s) ∧\n  (∀ s₀ s₁, IsExplicitAuctionThreshold 0 s₀ → IsExplicitAuctionThreshold (1/4) s₁ →\n    18 < s₀ ∧ s₁ < 10)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0e46580e1c896a81e9e93b6918843862db978bc1",
+  "reading": {
+    "en": {
+      "contribution": "A smooth admissible density gives a strict decrease at two specified shifts.",
+      "credit": "D. Thirumulanathan posed the question. Codex research agents constructed and verified the example.",
+      "motivation": "The original threshold was drawn as increasing and the author asked whether it always increases.",
+      "statement": "For the stated density, the explicit threshold exists at $c=0$ and $c=1/4$. Every value at $c=0$ is greater than $18$, and every value at $c=1/4$ is less than $10$. The density is positive, nondecreasing, continuously differentiable and normalized on $[0,1]$.",
+      "title": "A decrease in the explicit deterministic-auction threshold"
+    },
+    "zh": {
+      "contribution": "构造合乎条件的光滑密度，得到两个确定位移处的严格下降。",
+      "credit": "D. Thirumulanathan 提出问题，Codex 研究团队构造并核验反例。",
+      "motivation": "原图中的阈值随位移增加，作者询问这一规律是否普遍成立。",
+      "statement": "对给定密度，显式阈值在 $c=0$ 和 $c=1/4$ 均存在。$c=0$ 时每个阈值均大于 $18$，$c=1/4$ 时每个阈值均小于 $10$。该密度在 $[0,1]$ 上为正、单调不减、连续可微且积分为一。",
+      "title": "确定性拍卖显式阈值的下降反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261221-090748-34BB-DecreaseInTheExplicitDeterministicAuctionThreshold",
+  "review_scope": {
+    "boundary_cases": "Both transition endpoints have zero slope. The cutoff and truncation witnesses have positive denominators.",
+    "correspondence": {
+      "conclusion": "Strict bounds above eighteen at zero and below ten at one quarter.",
+      "correspondence": "The target encodes the density class explicitly and quantifies over all witnesses to the defining equations.",
+      "definitions": "The shifted cutoff and the three terms are specified by the paper equations with uniform second density.",
+      "hypotheses": "The cubic transition density and two unit support widths are fixed.",
+      "reviewer": "site-review-TxYjy_XFRxD8y5VqWe1wuzHgvBBmD01p06Xs37fk5mA",
+      "scope": "The explicit sufficient threshold from the footnote question is the quantity compared.",
+      "source_statement": "Theorem states regularity, normalization, existence at two shifts and separated bounds for every threshold value."
+    },
+    "dependencies": "The target represents the distribution function by a primitive. The proof verifies its integral identity.",
+    "domains": "Real densities and shifts on unit support with positive truncation endpoints and compact maximization ranges.",
+    "nonvacuity": "The intermediate value theorem and compactness supply witnesses at both shifts.",
+    "preparer": "site-publication-0e46580e1c896a81e9e93b6918843862db978bc1",
+    "reviewer": "site-review-TxYjy_XFRxD8y5VqWe1wuzHgvBBmD01p06Xs37fk5mA",
+    "source_sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
+    "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Codex research agents"
+    ],
+    "locator": "Theorem",
+    "path": "README.md",
+    "prior_credit": "D. Thirumulanathan defined the threshold and posed its monotonicity question.",
+    "revision": "0e46580e1c896a81e9e93b6918843862db978bc1",
+    "sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191"
+  },
+  "source_digest": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191",
+  "sources": {
+    "README.md": {
+      "sha256": "966050891b0516869947c0514c27e397cbdb2f43857af50d6f2e2937c186f191"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set\n\nnoncomputable def transitionParameter (x : ℝ) : ℝ := (x - 449/1000) / (1/500)\n\nnoncomputable def smoothStepPolynomial (u : ℝ) : ℝ := 3*u^2-2*u^3\n\nnoncomputable def auctionDensity (x : ℝ) : ℝ :=\n  (1 + (if x ≤ 449/1000 then 0\n    else if 451/1000 ≤ x then 1\n    else smoothStepPolynomial (transitionParameter x))/20) / (411/400)\n\nnoncomputable def smoothStepPrimitive (u : ℝ) : ℝ :=\n  (max 0 u)^3 - (max 0 u)^4/2 + (max 0 (u-1))^3 + (max 0 (u-1))^4/2\n\nnoncomputable def auctionDensityPrimitive (x : ℝ) : ℝ :=\n  (x + smoothStepPrimitive (transitionParameter x)/10000)/(411/400)\n\nnoncomputable def auctionCDF (t : ℝ) : ℝ :=\n  auctionDensityPrimitive t - auctionDensityPrimitive 0\n\nnoncomputable def cutoffExpression (c t : ℝ) : ℝ :=\n  (c+t)*auctionDensity t + auctionCDF t\n\nnoncomputable def auctionPremium (c t : ℝ) : ℝ :=\n  (c+t) * deriv auctionDensity t / auctionDensity t\n\nnoncomputable def auctionMoment (c t : ℝ) : ℝ :=\n  ∫ x in (0:ℝ)..t, (c+x) * auctionDensity x\n\nnoncomputable def auctionRevenue (c t : ℝ) : ℝ :=\n  (c+t)*(1-auctionCDF t)\n\ndef IsExplicitAuctionThreshold (c s : ℝ) : Prop :=\n  ∃ r ∈ Ioo (0:ℝ) 1, cutoffExpression c r = 1 ∧\n    ∃ p ∈ Icc 0 r, IsMaxOn (auctionPremium c) (Icc 0 r) p ∧\n      ∃ z ∈ Icc (0:ℝ) 1, IsMaxOn (auctionRevenue c) (Icc 0 1) z ∧\n        ∃ t ∈ Ioc (0:ℝ) 1, ∃ third ≥ 1, third * auctionCDF t = 1 ∧\n          auctionMoment c t / auctionCDF t = auctionRevenue c z ∧\n          s = max (1/auctionCDF r) (max (2+auctionPremium c p) third)\n\ndef wishpool_target_prop : Prop :=\n  (∀ x ∈ Icc (0:ℝ) 1, 0 < auctionDensity x) ∧\n  MonotoneOn auctionDensity (Icc (0:ℝ) 1) ∧\n  ContDiffOn ℝ 1 auctionDensity (Icc (0:ℝ) 1) ∧\n  (∫ x in (0:ℝ)..1, auctionDensity x) = 1 ∧\n  (∃ s, IsExplicitAuctionThreshold 0 s) ∧\n  (∃ s, IsExplicitAuctionThreshold (1/4) s) ∧\n  (∀ s₀ s₁, IsExplicitAuctionThreshold 0 s₀ → IsExplicitAuctionThreshold (1/4) s₁ →\n    18 < s₀ ∧ s₁ < 10)\n",
+    "state": "preparing",
+    "target_digest": "5b52f90c59f903a62847c8bd85d6594c52398d299869f66687b83fad2b37a024"
+  },
+  "target_id": "proposition"
+}
